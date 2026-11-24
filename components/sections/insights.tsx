@@ -5,32 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { FEATURED, MORE } from "@/components/insights/insights-data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const FEATURED = {
-  tag: "AI Strategy",
-  title: "Why most AI pilots never reach production.",
-  dek: "The gap between a working demo and a system your team trusts isn't a model problem — it's an integration and ownership problem.",
-};
-
-const MORE = [
-  {
-    num: "02",
-    tag: "Machine Learning",
-    title: "Fine-tuning vs. retrieval: how to actually choose.",
-  },
-  {
-    num: "03",
-    tag: "Automation",
-    title: "What a good AI agent handoff looks like.",
-  },
-  {
-    num: "04",
-    tag: "Engineering",
-    title: "The real cost of a rushed automation rollout.",
-  },
-];
 
 export default function Insights() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,7 +59,7 @@ export default function Insights() {
             Perspectives
           </p>
           <a
-            href="#insights"
+            href="/insights"
             className="group inline-flex items-center gap-1.5 font-wi-mono text-[11px] uppercase tracking-[0.12em] text-wi-steel-line/70 transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
           >
             All Articles
@@ -96,7 +73,7 @@ export default function Insights() {
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-10">
           {/* featured — pure typography, no card */}
-          <a href="#insights" className="ins-featured group block lg:col-span-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange">
+          <a href="/insights" className="ins-featured group block lg:col-span-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange">
             <p className="mb-4 font-wi-mono text-[11px] uppercase tracking-[0.18em] text-wi-orange">
               Featured — {FEATURED.tag}
             </p>
@@ -117,7 +94,7 @@ export default function Insights() {
             {MORE.map((article) => (
               <a
                 key={article.num}
-                href="#insights"
+                href="/insights"
                 className="ins-row group flex items-baseline gap-5 border-t border-wi-steel/30 py-6 transition-colors last:border-b last:border-wi-steel/30 hover:bg-wi-stone-paper/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
               >
                 <span className="font-wi-mono text-[11px] text-wi-orange">{article.num}</span>

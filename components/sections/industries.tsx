@@ -24,42 +24,42 @@ const INDUSTRIES: Industry[] = [
   {
     icon: Landmark,
     name: "Financial Services",
-    desc: "Fraud detection, document-heavy underwriting, and client reporting that used to take analysts days.",
+    desc: "Client portals, document-heavy underwriting systems, and fraud detection that used to take analysts days.",
     image: "/images/ind-financial.jpg",
     alt: "Geometric facade of a modern financial building",
   },
   {
     icon: HeartPulse,
     name: "Healthcare & Life Sciences",
-    desc: "Clinical documentation, prior-authorization workflows, and research data pipelines — built to the sector's compliance bar.",
+    desc: "Patient portals, clinical documentation systems, and prior-authorization workflows — built to the sector's compliance bar.",
     image: "/images/ind-healthcare.jpg",
     alt: "Laboratory samples being pipetted into test tubes",
   },
   {
     icon: ShoppingBag,
     name: "Retail & E-commerce",
-    desc: "Demand forecasting, personalization, and customer service automation that scales with traffic, not headcount.",
+    desc: "E-commerce platforms, demand forecasting, and customer service automation that scale with traffic, not headcount.",
     image: "/images/ind-retail.jpg",
     alt: "Multi-level retail atrium under a glass roof",
   },
   {
     icon: Truck,
     name: "Logistics & Supply Chain",
-    desc: "Route optimization, shipment visibility, and exception handling before a delay becomes a customer complaint.",
+    desc: "Tracking dashboards, route optimization, and system integrations before a delay becomes a customer complaint.",
     image: "/images/ind-logistics.jpg",
     alt: "Container ship loaded with cargo at golden hour",
   },
   {
     icon: Factory,
     name: "Manufacturing",
-    desc: "Predictive maintenance, quality inspection, and the pipelines connecting the plant floor to the business.",
+    desc: "Enterprise systems, predictive maintenance, and the integrations connecting the plant floor to the business.",
     image: "/images/ind-manufacturing.jpg",
     alt: "Automated packing machinery on a factory floor",
   },
   {
     icon: Briefcase,
     name: "Professional Services",
-    desc: "Research synthesis, proposal generation, and knowledge systems that make every consultant as sharp as your best one.",
+    desc: "Client platforms, proposal automation, and knowledge systems that make every consultant as sharp as your best one.",
     image: "/images/ind-professional.jpg",
     alt: "Consulting team reviewing charts around a table",
   },
@@ -86,7 +86,7 @@ export default function Industries() {
             </h2>
           </div>
           <p className="max-w-[34ch] font-wi-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-wi-steel">
-            Select a panel — where AI tends to pay off first, by sector
+            Select a panel — where technology tends to pay off first, by sector
           </p>
         </div>
 
@@ -119,7 +119,7 @@ export default function Industries() {
                     src={industry.image}
                     alt=""
                     loading="lazy"
-                    className="h-full w-full object-cover saturate-[0.8]"
+                    className="h-full w-full object-cover saturate-[0.82]"
                   />
                   <div
                     className="absolute inset-0"
@@ -210,7 +210,7 @@ export default function Industries() {
                       src={industry.image}
                       alt={industry.alt}
                       loading="lazy"
-                      className="h-36 w-full object-cover saturate-[0.8]"
+                      className="h-36 w-full object-cover saturate-[0.82]"
                     />
                     <div
                       aria-hidden="true"

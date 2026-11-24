@@ -21,50 +21,50 @@ type Capability = {
 const CAPABILITIES: Capability[] = [
   {
     num: "01",
-    title: "AI Consulting & Strategy",
-    tag: "Strategy",
-    desc: "We assess where AI creates real leverage in your business, then build the roadmap to get there — a plan your team can execute, not a slide deck.",
-    spec: "AUDIT · ROADMAP · GOVERNANCE",
+    title: "Website Development",
+    tag: "Web",
+    desc: "Fast, modern, search-ready websites and storefronts that convert visitors into customers — built to scale as your traffic does.",
+    spec: "MARKETING SITES · E-COMMERCE · CMS",
     indent: "sm:ml-0",
   },
   {
     num: "02",
-    title: "AI & Machine Learning",
-    tag: "Models",
-    desc: "Custom models, fine-tuning, and retrieval systems built for your data — not a thin wrapper around someone else's API.",
-    spec: "FINE-TUNING · RETRIEVAL · EVALS",
+    title: "Software & Application Development",
+    tag: "Product",
+    desc: "Custom web and mobile applications engineered for real users — from first prototype to a platform your team can keep shipping.",
+    spec: "WEB APPS · MOBILE · APIS",
     indent: "sm:ml-[9%]",
   },
   {
     num: "03",
-    title: "Automation & AI Agents",
-    tag: "Agents",
-    desc: "Agents that take real actions inside your existing tools — triaging, drafting, retrieving — escalating only what needs a human.",
-    spec: "TOOL USE · ESCALATION · AUDIT TRAIL",
+    title: "IT & Enterprise Solutions",
+    tag: "Enterprise",
+    desc: "Architecture, integrations, and infrastructure that hold up as you grow — the unglamorous work that keeps everything else running.",
+    spec: "ARCHITECTURE · INTEGRATIONS · CLOUD",
     indent: "sm:ml-[4%]",
   },
   {
     num: "04",
-    title: "Custom Software",
-    tag: "Product",
-    desc: "Web and mobile applications engineered for scale from day one — internal tool or customer-facing product.",
-    spec: "WEB · MOBILE · PLATFORM",
+    title: "AI & Intelligent Automation",
+    tag: "AI",
+    desc: "Practical AI and automation that remove real busywork — agents, workflows, and models built for your data, not a generic demo.",
+    spec: "AGENTS · WORKFLOWS · ML",
     indent: "sm:ml-[13%]",
   },
   {
     num: "05",
-    title: "Cloud, Data & Analytics",
-    tag: "Data",
-    desc: "Pipelines, warehouses, and infrastructure that make your data usable — for people, and for the models built on top of it.",
-    spec: "PIPELINES · WAREHOUSE · OBSERVABILITY",
+    title: "Digital Marketing & Growth",
+    tag: "Growth",
+    desc: "SEO, campaigns, and analytics that compound — built to bring the right people to what we just built you.",
+    spec: "SEO · CAMPAIGNS · ANALYTICS",
     indent: "sm:ml-[2%]",
   },
   {
     num: "06",
-    title: "Enterprise & IT Consulting",
-    tag: "Enterprise",
-    desc: "Architecture reviews, platform modernization, and the technology decisions that are expensive to get wrong.",
-    spec: "ARCHITECTURE · MODERNIZATION",
+    title: "Technology Consulting",
+    tag: "Strategy",
+    desc: "Honest advice on the decisions that are expensive to get wrong — audits, roadmaps, and a second opinion when you need one.",
+    spec: "AUDITS · ROADMAPS · ADVISORY",
     indent: "sm:ml-[7%]",
   },
 ];
@@ -130,7 +130,7 @@ export default function Capabilities() {
           <p className="mt-6 max-w-[34ch] font-wi-body text-[15px] leading-relaxed text-wi-graphite/70">
             Most firms hand you a strategy deck or a dev team — rarely both,
             and rarely held to the same outcome. We stay in the room from
-            first model to production system.
+            first idea to a system that's live, and keep working once it is.
           </p>
 
           {/* field photo — discovery in progress */}
@@ -140,7 +140,7 @@ export default function Capabilities() {
                 src="/images/capability-blueprints.jpg"
                 alt="Engineers marking up structural drawings during a discovery session"
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-[60%_40%] contrast-[1.02] saturate-[0.85] sepia-[0.12]"
+                className="aspect-[4/3] w-full object-cover object-[60%_40%] saturate-[0.82]"
               />
             </div>
             <figcaption className="mt-2.5 font-wi-mono text-[9.5px] uppercase tracking-[0.14em] text-wi-steel">

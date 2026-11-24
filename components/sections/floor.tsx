@@ -26,7 +26,7 @@ export default function Floor() {
           src="/images/floor-hall.jpg"
           alt="Industrial hall with orange gantry cranes in shafts of daylight"
           loading="lazy"
-          className="h-full w-full object-cover object-center saturate-[0.9]"
+          className="h-full w-full object-cover object-center saturate-[0.82]"
         />
         <div
           aria-hidden="true"

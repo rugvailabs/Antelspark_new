@@ -16,7 +16,7 @@ const STEPS = [
   {
     index: "02",
     title: "Design",
-    desc: "Architecture, UX, and model approach get decided together, so the system is buildable, not just demoable.",
+    desc: "Architecture, UX, and technical approach get decided together, so the system is buildable, not just demoable.",
   },
   {
     index: "03",
@@ -26,7 +26,7 @@ const STEPS = [
   {
     index: "04",
     title: "Operate",
-    desc: "Monitoring, retraining, and support once it's live — the system is only as good as what happens after launch.",
+    desc: "Monitoring, iteration, and support once it's live — the system is only as good as what happens after launch.",
   },
 ];
 

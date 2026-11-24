@@ -73,7 +73,7 @@ export default function Ecosystem() {
           Built with what's actually production-ready.
         </h2>
         <p className="mt-5 max-w-[52ch] font-wi-body text-[15px] leading-relaxed text-wi-stone-paper/65">
-          No single-vendor lock-in — the model, cloud, and data stack is chosen
+          No single-vendor lock-in — the tech, cloud, and data stack is chosen
           for the problem, not the other way around.
         </p>
       </div>

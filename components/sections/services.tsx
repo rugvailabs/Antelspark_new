@@ -54,7 +54,7 @@ const SERVICES: Service[] = [
     num: "04",
     icon: Building2,
     title: "Business Solutions",
-    desc: "The long game: modernisation, stewardship, and honest advice across complex estates.",
+    desc: "The long game: modernisation, stewardship, and honest advice — whatever you're already running.",
     sub: [
       "Enterprise Solutions",
       "IT Consulting",

@@ -48,9 +48,9 @@ const SERVICE_GROUPS: ServiceGroup[] = [
 
 const NAV_LINKS = [
   { label: "Industries", href: "/#industries" },
-  { label: "Work", href: "/#work" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Insights", href: "/#insights" },
+  { label: "Insights", href: "/insights" },
 ];
 
 export default function SiteNav() {
@@ -159,13 +159,13 @@ export default function SiteNav() {
           {/* CTAs */}
           <div className="hidden items-center gap-3 lg:flex">
             <a
-              href="/#contact"
+              href="/contact"
               className="rounded-[3px] border border-wi-steel px-4 py-2 font-wi-mono text-[11px] uppercase tracking-[0.08em] text-wi-stone-paper transition-colors hover:border-wi-orange hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
             >
               Contact
             </a>
             <a
-              href="/#contact"
+              href="/contact"
               className="group inline-flex items-center gap-1.5 rounded-[3px] bg-wi-orange px-4 py-2 font-wi-mono text-[11px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-graphite"
             >
               Start a Project
@@ -239,7 +239,7 @@ export default function SiteNav() {
                       See how we design &amp; engineer
                     </p>
                     <a
-                      href="/#work"
+                      href="/work"
                       className="group mt-4 inline-flex items-center gap-1.5 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-sand transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
                     >
                       Explore our work
@@ -247,7 +247,7 @@ export default function SiteNav() {
                     </a>
                   </div>
                   <a
-                    href="/#contact"
+                    href="/contact"
                     className="group mt-8 inline-flex items-center justify-center gap-2 rounded-[3px] bg-wi-orange px-5 py-3 font-wi-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-graphite"
                   >
                     Start a Project
@@ -332,14 +332,14 @@ export default function SiteNav() {
 
               <div className="mt-3 flex flex-col gap-2.5">
                 <a
-                  href="/#contact"
+                  href="/contact"
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center justify-center rounded-[3px] border border-wi-steel px-5 py-3 font-wi-mono text-[12px] uppercase tracking-[0.08em] text-wi-stone-paper"
                 >
                   Contact
                 </a>
                 <a
-                  href="/#contact"
+                  href="/contact"
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-wi-orange px-5 py-3 font-wi-mono text-[12px] font-medium uppercase tracking-[0.08em] text-wi-graphite"
                 >

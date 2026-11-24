@@ -48,9 +48,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Antelspark — AI Transformation Partner",
+  title: "Antelspark — Technology & Digital Solutions",
   description:
-    "Antelspark engineers intelligent systems — AI consulting, intelligent automation, and custom software for ambitious enterprise teams.",
+    "Antelspark is a full-service technology and digital solutions company — website development, software and application development, IT and enterprise solutions, AI and intelligent automation, digital marketing, and technology consulting for startups, small businesses, and enterprises.",
 };
 
 export default function RootLayout({

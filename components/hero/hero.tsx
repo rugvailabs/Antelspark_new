@@ -118,7 +118,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.3, ease }}
             className="mb-4 font-wi-mono text-[11px] uppercase tracking-[0.2em] text-wi-sand"
           >
-            Antelspark — Engineered AI Systems
+            Antelspark — Technology &amp; Digital Partner
           </motion.p>
 
           <motion.p
@@ -139,8 +139,8 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.56, ease }}
             className="mt-5 max-w-[38ch] text-pretty font-wi-body text-[15px] leading-relaxed text-wi-stone-paper/85"
           >
-            We study how your business actually moves, then engineer the
-            intelligence that drives it.
+            From first idea to launch and growth, we design, build, and run
+            the software, systems, and digital presence your business runs on.
           </motion.p>
 
           <motion.a

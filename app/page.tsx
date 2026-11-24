@@ -10,6 +10,7 @@ import Floor from "@/components/sections/floor";
 import Ecosystem from "@/components/sections/ecosystem";
 import Industries from "@/components/sections/industries";
 import Insights from "@/components/sections/insights";
+import FAQ from "@/components/sections/faq";
 import CTA from "@/components/sections/cta";
 import Footer from "@/components/footer";
 
@@ -40,6 +41,8 @@ export default function Home() {
         <Industries />
         {/* graphite — newspaper index */}
         <Insights />
+        {/* stone — accordion index */}
+        <FAQ />
         {/* orange — the interruption */}
         <CTA />
       </main>

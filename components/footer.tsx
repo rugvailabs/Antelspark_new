@@ -4,25 +4,25 @@ const NAV_COLUMNS = [
   {
     heading: "Capabilities",
     links: [
-      { label: "AI Consulting & Strategy", href: "#capabilities" },
-      { label: "AI & Machine Learning", href: "#capabilities" },
-      { label: "Automation & Agents", href: "#capabilities" },
-      { label: "Custom Software", href: "#capabilities" },
+      { label: "Website Development", href: "/services/website-development" },
+      { label: "Software & Application Development", href: "/services/custom-software-development" },
+      { label: "AI & Intelligent Automation", href: "/solutions" },
+      { label: "Technology Consulting", href: "/#capabilities" },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "The System", href: "#system" },
-      { label: "Selected Work", href: "#work" },
-      { label: "Industries", href: "#industries" },
-      { label: "Perspectives", href: "#insights" },
+      { label: "About", href: "/about" },
+      { label: "Selected Work", href: "/work" },
+      { label: "Industries", href: "/#industries" },
+      { label: "Perspectives", href: "/insights" },
     ],
   },
   {
     heading: "Contact",
     links: [
-      { label: "Book a Consultation", href: "#contact" },
+      { label: "Get in Touch", href: "/contact" },
       { label: "hello@antelspark.com", href: "mailto:hello@antelspark.com" },
     ],
   },
@@ -43,8 +43,9 @@ export default function Footer() {
               Antelspark
             </span>
             <p className="font-wi-body text-[14px] leading-relaxed text-wi-stone-paper/60">
-              AI consulting and digital transformation — strategy, engineering,
-              and operation under one accountable team.
+              Technology and digital solutions, from first idea to launch and
+              growth — strategy, engineering, and operation under one
+              accountable team.
             </p>
           </div>
 
