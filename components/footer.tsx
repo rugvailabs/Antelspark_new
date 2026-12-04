@@ -18,6 +18,7 @@ const NAV_COLUMNS = [
       { label: "Selected Work", href: "/work" },
       { label: "Industries", href: "/#industries" },
       { label: "Perspectives", href: "/insights" },
+      { label: "Freelance With Us", href: "/freelancers" },
     ],
   },
   {

@@ -61,6 +61,7 @@ const NAV_LINKS = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
+  { label: "Freelance", href: "/freelancers" },
 ];
 
 export default function SiteNav() {

@@ -1,0 +1,239 @@
+"use client";
+
+import { useState, type FormEvent, type ReactNode } from "react";
+import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
+
+const SKILL_AREAS = [
+  "Software Development",
+  "AI & Machine Learning",
+  "Data Engineering & BI",
+  "Cloud & DevOps",
+  "UI/UX & Design",
+  "Digital Marketing & SEO",
+  "QA & Testing",
+  "Project Management",
+  "Other",
+];
+
+const EXPERIENCE_LEVELS = ["0–2 years", "3–5 years", "6–10 years", "10+ years"];
+
+const AVAILABILITY_OPTIONS = ["Full-time", "Part-time", "Project-based / Contract"];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type Errors = Partial<Record<"name" | "email" | "about", string>>;
+
+export default function FreelancerContent() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [skillArea, setSkillArea] = useState(SKILL_AREAS[0]);
+  const [experience, setExperience] = useState(EXPERIENCE_LEVELS[0]);
+  const [availability, setAvailability] = useState(AVAILABILITY_OPTIONS[0]);
+  const [portfolio, setPortfolio] = useState("");
+  const [about, setAbout] = useState("");
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const nextErrors: Errors = {};
+    if (!name.trim()) nextErrors.name = "Tell us your name.";
+    if (!email.trim() || !EMAIL_PATTERN.test(email.trim())) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (!about.trim()) nextErrors.about = "Tell us a little about your experience.";
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const subject = `New freelancer application — ${name.trim()}`;
+    const bodyLines = [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Phone: ${phone.trim() || "—"}`,
+      `Primary skill area: ${skillArea}`,
+      `Experience: ${experience}`,
+      `Availability: ${availability}`,
+      `Portfolio / LinkedIn / GitHub: ${portfolio.trim() || "—"}`,
+      "",
+      about.trim(),
+    ];
+    const mailto = `mailto:hello@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+    setSent(true);
+    window.location.href = mailto;
+  }
+
+  return (
+    <section className="wi-noise relative bg-wi-stone-paper px-6 py-24 text-wi-graphite sm:px-10 sm:py-32">
+      <div className="relative mx-auto grid max-w-[1320px] grid-cols-1 gap-16 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-10">
+        {/* direct contact rail */}
+        <div className="sm:sticky sm:top-28 sm:self-start">
+          <p className="mb-5 flex items-center gap-2.5 font-wi-mono text-[11px] uppercase tracking-[0.2em] text-wi-orange">
+            <span className="inline-block h-1.5 w-1.5 bg-wi-orange" />
+            Direct
+          </p>
+          <a
+            href="mailto:hello@antelspark.com"
+            className="group inline-flex items-center gap-2.5 font-wi-display text-2xl font-extrabold lowercase text-wi-graphite transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange sm:text-3xl"
+          >
+            <Mail size={22} strokeWidth={1.75} className="shrink-0 text-wi-orange" />
+            hello@antelspark.com
+          </a>
+          <p className="mt-6 max-w-[34ch] font-wi-body text-[14px] leading-relaxed text-wi-graphite/65">
+            Prefer to send it directly? Fill in the form and we&rsquo;ll open a
+            message addressed to our team with everything attached — nothing
+            is sent without you reviewing it first in your own email client.
+          </p>
+        </div>
+
+        {/* form */}
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <Field label="Name" error={errors.name}>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                autoComplete="name"
+                className={inputClass(!!errors.name)}
+                placeholder="Jane Doe"
+              />
+            </Field>
+            <Field label="Email" error={errors.email}>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
+                className={inputClass(!!errors.email)}
+                placeholder="jane@email.com"
+              />
+            </Field>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <Field label="Phone (optional)">
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                autoComplete="tel"
+                className={inputClass(false)}
+                placeholder="+1 555 000 0000"
+              />
+            </Field>
+            <Field label="Portfolio / LinkedIn / GitHub (optional)">
+              <input
+                type="url"
+                value={portfolio}
+                onChange={(e) => setPortfolio(e.target.value)}
+                className={inputClass(false)}
+                placeholder="https://"
+              />
+            </Field>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <Field label="Primary Skill Area">
+              <select
+                value={skillArea}
+                onChange={(e) => setSkillArea(e.target.value)}
+                className={`${inputClass(false)} appearance-none`}
+              >
+                {SKILL_AREAS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Experience">
+              <select
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+                className={`${inputClass(false)} appearance-none`}
+              >
+                {EXPERIENCE_LEVELS.map((x) => (
+                  <option key={x} value={x}>
+                    {x}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Availability">
+              <select
+                value={availability}
+                onChange={(e) => setAvailability(e.target.value)}
+                className={`${inputClass(false)} appearance-none`}
+              >
+                {AVAILABILITY_OPTIONS.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+
+          <Field label="Tell us about your experience" error={errors.about}>
+            <textarea
+              value={about}
+              onChange={(e) => setAbout(e.target.value)}
+              rows={6}
+              className={`${inputClass(!!errors.about)} resize-none`}
+              placeholder="What have you worked on, and what kind of freelance work are you looking for?"
+            />
+          </Field>
+
+          <div className="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="submit"
+              className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-8 py-4 font-wi-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone-paper"
+            >
+              Submit Application
+              <ArrowRight size={15} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
+            </button>
+
+            {sent ? (
+              <p className="flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-olive">
+                <CheckCircle2 size={15} strokeWidth={2} />
+                Opening your email client…
+              </p>
+            ) : null}
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function inputClass(hasError: boolean) {
+  return `w-full rounded-[3px] border bg-transparent px-4 py-3 font-wi-body text-[14.5px] text-wi-graphite placeholder:text-wi-graphite/40 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-wi-orange ${
+    hasError ? "border-wi-orange-deep" : "border-wi-steel-line"
+  }`;
+}
+
+function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="flex flex-col gap-2">
+      <span className="font-wi-mono text-[10px] uppercase tracking-[0.14em] text-wi-steel">
+        {label}
+      </span>
+      {children}
+      {error ? (
+        <span className="font-wi-mono text-[10.5px] text-wi-orange-deep">{error}</span>
+      ) : null}
+    </label>
+  );
+}

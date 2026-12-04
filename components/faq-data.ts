@@ -110,6 +110,25 @@ export const INSIGHTS_FAQS: FAQ[] = [
   },
 ];
 
+export const FREELANCER_FAQS: FAQ[] = [
+  {
+    q: "What happens after I submit the form?",
+    a: "It opens a message addressed to our team in your own email client with everything you entered — nothing is sent until you review and send it yourself.",
+  },
+  {
+    q: "Do I need to be available full-time?",
+    a: "No — the form includes part-time and project-based availability, so let us know what actually works for you.",
+  },
+  {
+    q: "What kind of freelance work do you bring people in for?",
+    a: "Work across our service areas — development, AI & data, cloud & DevOps, design, and more — as it comes up and matches your skills.",
+  },
+  {
+    q: "Will I hear back right away?",
+    a: "Applications are reviewed as they come in, and we reach out when there's a project that's a genuine fit for what you do.",
+  },
+];
+
 export const CONTACT_FAQS: FAQ[] = [
   {
     q: "What should I include in my message?",
