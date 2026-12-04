@@ -9,6 +9,7 @@ const NAV_COLUMNS = [
       { label: "AI & Intelligent Automation", href: "/solutions" },
       { label: "Technology Consulting", href: "/#capabilities" },
       { label: "Technology & Expertise", href: "/technology" },
+      { label: "Forward Deployment Engineering", href: "/services/forward-deployment-engineering" },
     ],
   },
   {

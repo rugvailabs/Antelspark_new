@@ -42,6 +42,7 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       { label: "IT Consulting", desc: "Audits, roadmaps and honest advice", href: "/services/it-consulting" },
       { label: "Technology Maintenance", desc: "Long-term stewardship of your systems", href: "/services/technology-maintenance" },
       { label: "Technical Support", desc: "Responsive help when things break", href: "/services/technical-support" },
+      { label: "Forward Deployment Engineering", desc: "Embedded engineering for customer-specific solutions", href: "/services/forward-deployment-engineering" },
     ],
   },
   {

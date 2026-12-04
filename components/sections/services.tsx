@@ -60,6 +60,7 @@ const SERVICES: Service[] = [
       "IT Consulting",
       "Technology Maintenance",
       "Technical Support",
+      "Forward Deployment Engineering",
     ],
   },
   {

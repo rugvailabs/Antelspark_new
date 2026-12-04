@@ -547,6 +547,40 @@ export const ALL_SERVICES: ServicePageData[] = [
       { q: "Can this scale up if we need more coverage later?", a: "Yes — the support process is agreed around your team's current needs and can be adjusted as they change." },
     ],
   },
+  {
+    slug: "forward-deployment-engineering",
+    category: "Business Solutions",
+    title: "Forward Deployment Engineering",
+    shortDesc: "Embedded engineering for customer-specific solutions",
+    overview:
+      "Embedded engineering that builds, integrates, and runs the customer-specific solution your business actually needs — from first integration through production deployment and the troubleshooting that keeps it running.",
+    whatsIncluded: [
+      "Customer-specific solution engineering",
+      "Enterprise systems integration",
+      "API design and development",
+      "AI implementation within existing workflows",
+      "Deployment and release engineering",
+      "Production troubleshooting and root cause analysis",
+      "Ongoing performance optimisation",
+    ],
+    approach: steps([
+      "We map your specific systems, workflows, and the constraints a generic solution can't handle.",
+      "Integration points, APIs, and AI components get architected together with your team, built for your environment specifically.",
+      "The solution is built and integrated in stages, deployed against real systems rather than a staging sandbox alone.",
+      "Production troubleshooting, root cause analysis, and optimisation continue once it's live and carrying real load.",
+    ]),
+    deliverables: [
+      "Deployed, customer-specific solution in production",
+      "Integration and API documentation",
+      "AI implementation and configuration documentation",
+      "Troubleshooting and optimisation log",
+    ],
+    faqs: [
+      { q: "How is this different from Custom Software Development?", a: "Forward Deployment Engineering is embedded, integration-first work inside your existing systems and workflows — closer to your environment — rather than a standalone platform build." },
+      { q: "Do you handle the AI components yourselves, or just the surrounding integration?", a: "Both — AI implementation is scoped alongside the integrations and APIs it needs to run against your actual systems." },
+      { q: "What happens after deployment?", a: "Production troubleshooting and optimisation continue post-launch — the engagement doesn't stop at go-live." },
+    ],
+  },
 
   // ───────────────────── Enterprise & Managed Services ─────────────────────
   {
