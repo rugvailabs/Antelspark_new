@@ -8,6 +8,7 @@ const NAV_COLUMNS = [
       { label: "Software & Application Development", href: "/services/custom-software-development" },
       { label: "AI & Intelligent Automation", href: "/solutions" },
       { label: "Technology Consulting", href: "/#capabilities" },
+      { label: "Technology & Expertise", href: "/technology" },
     ],
   },
   {

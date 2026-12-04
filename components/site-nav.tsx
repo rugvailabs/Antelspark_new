@@ -44,10 +44,20 @@ const SERVICE_GROUPS: ServiceGroup[] = [
       { label: "Technical Support", desc: "Responsive help when things break", href: "/services/technical-support" },
     ],
   },
+  {
+    heading: "Enterprise & Managed",
+    items: [
+      { label: "BI & Reporting Platform Services", desc: "Reliable BI platforms, optimised reporting", href: "/services/bi-reporting-platform-services" },
+      { label: "Managed IT Services", desc: "Day-to-day IT operations, managed end to end", href: "/services/managed-it-services" },
+      { label: "Enterprise Integration", desc: "Systems, APIs, and data connected reliably", href: "/services/enterprise-integration" },
+      { label: "Resource Augmentation", desc: "Skilled teams embedded into your roadmap", href: "/services/resource-augmentation" },
+    ],
+  },
 ];
 
 const NAV_LINKS = [
   { label: "Industries", href: "/#industries" },
+  { label: "Technology", href: "/technology" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
@@ -201,7 +211,7 @@ export default function SiteNav() {
               onMouseLeave={scheduleCloseMega}
               className="absolute inset-x-0 top-full hidden border-b border-wi-steel bg-wi-graphite shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] lg:block"
             >
-              <div className="mx-auto grid max-w-[1440px] grid-cols-[repeat(4,1fr)_280px] gap-10 px-10 py-10">
+              <div className="mx-auto grid max-w-[1440px] grid-cols-[repeat(5,1fr)_240px] gap-7 px-10 py-10">
                 {SERVICE_GROUPS.map((group) => (
                   <div key={group.heading}>
                     <p className="mb-4 flex items-center gap-2 font-wi-mono text-[10px] uppercase tracking-[0.16em] text-wi-orange">

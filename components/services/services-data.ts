@@ -3,7 +3,12 @@ export type ServiceFAQ = { q: string; a: string };
 
 export type ServicePageData = {
   slug: string;
-  category: "Development" | "AI & Technology" | "Digital & Design" | "Business Solutions";
+  category:
+    | "Development"
+    | "AI & Technology"
+    | "Digital & Design"
+    | "Business Solutions"
+    | "Enterprise & Managed Services";
   title: string;
   shortDesc: string;
   overview: string;
@@ -223,7 +228,8 @@ export const ALL_SERVICES: ServicePageData[] = [
     overview:
       "The pipelines, warehouses, and dashboards that turn scattered data into something your team can actually query and trust — built for your sources, not a generic BI template.",
     whatsIncluded: [
-      "Data pipeline design and ETL/ELT development",
+      "ETL/ELT pipeline development with tools such as Apache Airflow, dbt, and Spark",
+      "Cloud data warehousing on Snowflake, BigQuery, and Redshift",
       "Warehouse and data model architecture",
       "Dashboard and reporting development",
       "Data quality and validation checks",
@@ -255,8 +261,10 @@ export const ALL_SERVICES: ServicePageData[] = [
     overview:
       "Infrastructure, CI/CD, and operational tooling that keeps your systems fast and online — built so deployments are routine, not an event.",
     whatsIncluded: [
-      "Cloud infrastructure architecture and provisioning",
-      "CI/CD pipeline setup and automation",
+      "Infrastructure architecture and provisioning across AWS, Azure, and Google Cloud",
+      "Containerisation and orchestration with Docker and Kubernetes",
+      "Infrastructure as Code using Terraform and CloudFormation",
+      "CI/CD pipeline setup and automation with GitHub Actions, Jenkins, and Azure DevOps",
       "Monitoring, alerting, and incident response tooling",
       "Cost optimisation and scaling strategy",
       "Security and access configuration",
@@ -537,6 +545,145 @@ export const ALL_SERVICES: ServicePageData[] = [
       { q: "Is this only for systems you built, or anyone's?", a: "Any system, after we get familiar with it — the Discover stage exists specifically to avoid starting from zero on every ticket." },
       { q: "What's covered versus what counts as new work?", a: "That line is agreed upfront in the support process, so there's no ambiguity when a request comes in." },
       { q: "Can this scale up if we need more coverage later?", a: "Yes — the support process is agreed around your team's current needs and can be adjusted as they change." },
+    ],
+  },
+
+  // ───────────────────── Enterprise & Managed Services ─────────────────────
+  {
+    slug: "bi-reporting-platform-services",
+    category: "Enterprise & Managed Services",
+    title: "BI & Reporting Platform Services",
+    shortDesc: "Reliable BI platforms, optimised reporting",
+    overview:
+      "Business Intelligence platform administration, production support, and optimisation that keep enterprise reporting environments reliable, secure, and high-performing — across IBM Cognos Analytics, Tableau Server, and Microsoft SSRS/SSIS.",
+    whatsIncluded: [
+      "IBM Cognos Analytics administration",
+      "Tableau Server administration",
+      "Microsoft SSRS & SSIS support",
+      "SQL and reporting performance optimisation",
+      "Platform upgrades, patching, and maintenance",
+      "Development, test, and production environment management",
+      "Security, authentication, and access management",
+      "Production troubleshooting and root cause analysis",
+      "Backup, recovery, and disaster recovery support",
+      "Release management and deployment validation",
+    ],
+    approach: steps([
+      "We assess the current BI estate — platform versions, report volumes, and the administration gaps putting reliability or performance at risk.",
+      "Administration standards, security models, and environment strategy get defined around how your reporting platform is actually used.",
+      "Upgrades, patching, and migrations are executed in controlled stages, validated against production workloads before cutover.",
+      "Ongoing administration, monitoring, troubleshooting, and performance tuning keep the platform reliable as report volumes and users grow.",
+    ]),
+    deliverables: [
+      "Administered, production-ready BI platform",
+      "Upgrade, patching, and migration runbooks",
+      "Security and access configuration documentation",
+      "Backup, recovery, and DR plan",
+    ],
+    faqs: [
+      { q: "Which BI platforms do you support?", a: "IBM Cognos Analytics, Tableau Server, and Microsoft SSRS/SSIS are our core platforms — administration and support are scoped to whichever your organisation already runs." },
+      { q: "Can you take over support for a platform someone else administers?", a: "Yes — the Discover stage assesses the existing environment first, so support can take over without starting from zero." },
+      { q: "Do you handle version upgrades and migrations?", a: "Yes — platform upgrades, patching, and migrations are planned and validated in stages against production workloads before cutover." },
+    ],
+  },
+  {
+    slug: "managed-it-services",
+    category: "Enterprise & Managed Services",
+    title: "Managed IT Services",
+    shortDesc: "Day-to-day IT operations, managed end to end",
+    overview:
+      "Ongoing management of the IT operations your business runs on — infrastructure, endpoints, and support — so systems stay available and issues get resolved before they become downtime.",
+    whatsIncluded: [
+      "Server and network administration",
+      "Endpoint and device management",
+      "Helpdesk and end-user support",
+      "Patch management and system updates",
+      "Backup and disaster recovery management",
+      "IT asset and vendor coordination",
+      "Monitoring and incident response",
+    ],
+    approach: steps([
+      "We audit the current IT estate — infrastructure, endpoints, and support processes — to find where risk and inefficiency actually sit.",
+      "A managed services plan is agreed around your environment's real operating needs, not a generic package.",
+      "Monitoring, patching, and support processes are set up and initial fixes applied before ongoing management begins.",
+      "Day-to-day administration, helpdesk support, and incident response run on an agreed cadence for as long as the engagement continues.",
+    ]),
+    deliverables: [
+      "IT environment health audit",
+      "Agreed managed services plan and SLAs",
+      "Monitoring and patch management setup",
+      "Regular IT health reporting",
+    ],
+    faqs: [
+      { q: "Do you manage on-premises infrastructure, cloud, or both?", a: "Both — the scope is set during Discover around whatever mix of on-premises and cloud infrastructure you're actually running." },
+      { q: "What's covered under the helpdesk?", a: "End-user and admin support for the systems in scope, agreed upfront in the managed services plan so there's no ambiguity when a ticket comes in." },
+      { q: "Can this scale as our team grows?", a: "Yes — the plan is agreed around your current environment and adjusted as headcount or infrastructure needs change." },
+    ],
+  },
+  {
+    slug: "enterprise-integration",
+    category: "Enterprise & Managed Services",
+    title: "Enterprise Integration",
+    shortDesc: "Systems, APIs, and data connected reliably",
+    overview:
+      "The APIs, middleware, and data flows that connect your enterprise systems — so information moves reliably between platforms instead of living in disconnected silos.",
+    whatsIncluded: [
+      "API design, development, and management",
+      "Middleware and enterprise service bus (ESB) integration",
+      "ETL/ELT data integration between systems",
+      "EDI and B2B data exchange",
+      "Message queue and event-driven integration (Kafka, RabbitMQ)",
+      "Identity and SSO integration across platforms",
+      "Legacy system and third-party application integration",
+    ],
+    approach: steps([
+      "We map the systems that need to talk to each other, the data they exchange, and where current integrations are fragile or manual.",
+      "Integration architecture, data flows, and the middleware or API approach get decided together around your actual systems.",
+      "Integrations are built and tested against real data in stages, validated before anything goes live.",
+      "Monitoring and support keep integrations running as systems, volumes, and partners change over time.",
+    ]),
+    deliverables: [
+      "Deployed, documented integrations between target systems",
+      "API and data flow documentation",
+      "Error handling and monitoring setup",
+      "Integration runbook for your team",
+    ],
+    faqs: [
+      { q: "Can you integrate systems from different vendors?", a: "Yes — integration work is built around whatever systems you're actually running, regardless of vendor." },
+      { q: "Do you work with our existing middleware, or require new tooling?", a: "Wherever possible, integrations are built on your existing middleware; new tooling is only introduced when it's genuinely the right call." },
+      { q: "How do you handle a partner or system that goes down?", a: "Error handling and monitoring are part of the deliverable, so failures are caught and resolved rather than silently dropping data." },
+    ],
+  },
+  {
+    slug: "resource-augmentation",
+    category: "Enterprise & Managed Services",
+    title: "Resource Augmentation",
+    shortDesc: "Skilled teams embedded into your roadmap",
+    overview:
+      "Skilled engineers, analysts, and specialists embedded directly into your team and roadmap — scaled up or down as delivery demands change, without the overhead of a full hiring cycle.",
+    whatsIncluded: [
+      "Dedicated developers, QA, and data specialists",
+      "Cloud, DevOps, and BI platform specialists",
+      "Short-term and long-term engagement models",
+      "Direct integration into your existing teams and tools",
+      "Flexible scaling up or down as project demand changes",
+    ],
+    approach: steps([
+      "We map the skills gap, the systems involved, and how your team already works, so augmentation fits in rather than disrupts.",
+      "Role scope, engagement length, and working model get agreed together before anyone is placed on your team.",
+      "Specialists are onboarded into your tools, processes, and codebase, ramping against real work from week one.",
+      "Ongoing performance check-ins and flexibility to scale the engagement up or down as your roadmap shifts.",
+    ]),
+    deliverables: [
+      "Onboarded specialist(s) embedded in your team",
+      "Agreed engagement scope and working model",
+      "Regular progress and performance check-ins",
+      "Flexible scaling plan as needs change",
+    ],
+    faqs: [
+      { q: "Do augmented team members work inside our tools and processes, or ours?", a: "Yours — the point of augmentation is to fit into your existing team, tools, and processes, not run a parallel workflow." },
+      { q: "Can we scale the engagement up or down?", a: "Yes — scaling with your roadmap is part of the model, agreed upfront so it's not a renegotiation every time." },
+      { q: "What roles can you augment?", a: "Development, QA, data, cloud/DevOps, and BI platform roles are the core areas; scope is agreed around the specific skills gap you have." },
     ],
   },
 ];

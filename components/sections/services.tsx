@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Code2, BrainCircuit, PenTool, Building2, Repeat2 } from "lucide-react";
+import { Code2, BrainCircuit, PenTool, Building2, Repeat2, Server } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type Service = {
@@ -60,6 +60,18 @@ const SERVICES: Service[] = [
       "IT Consulting",
       "Technology Maintenance",
       "Technical Support",
+    ],
+  },
+  {
+    num: "05",
+    icon: Server,
+    title: "Enterprise & Managed",
+    desc: "BI platforms, IT operations, integration, and the skilled people to run them — kept reliable, day after day.",
+    sub: [
+      "BI & Reporting Platform Services",
+      "Managed IT Services",
+      "Enterprise Integration",
+      "Resource Augmentation",
     ],
   },
 ];
@@ -149,7 +161,7 @@ function FlipCard({ service, index }: { service: Service; index: number }) {
 
             <div className="flex items-center justify-between border-t border-wi-steel/40 pt-4">
               <span className="font-wi-mono text-[9.5px] uppercase tracking-[0.16em] text-wi-steel-line/60">
-                4 sub-services
+                {service.sub.length} sub-services
               </span>
               <Repeat2 size={14} strokeWidth={1.75} className="text-wi-orange" />
             </div>
@@ -207,7 +219,7 @@ export default function Services() {
               Services
             </p>
             <h2 className="max-w-[16ch] font-wi-display text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold uppercase leading-[0.92]">
-              Four disciplines. One shop.
+              Five disciplines. One shop.
             </h2>
           </div>
           <p className="max-w-[30ch] font-wi-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-wi-steel">
@@ -215,7 +227,7 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-5">
           {SERVICES.map((service, i) => (
             <FlipCard key={service.num} service={service} index={i} />
           ))}
