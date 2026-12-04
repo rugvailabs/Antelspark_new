@@ -10,7 +10,6 @@ export type Project = {
   alt: string;
 };
 
-// Atmospheric art direction — swap for real case-study imagery when provided.
 export const PROJECTS: Project[] = [
   {
     num: "01",
@@ -21,7 +20,7 @@ export const PROJECTS: Project[] = [
     desc: "A custom platform built end-to-end — from product strategy through launch.",
     accent: "#b9502b",
     image: "/images/work-prosmash.jpg",
-    alt: "CNC mill cutting steel with coolant spray",
+    alt: "Tennis and padel rackets laid out on a court",
   },
   {
     num: "02",
@@ -32,6 +31,6 @@ export const PROJECTS: Project[] = [
     desc: "A ground-up digital platform designed and engineered for its specific audience.",
     accent: "#6e7050",
     image: "/images/work-kalanestham.jpg",
-    alt: "Precision-engineered engine assembly in warm light",
+    alt: "Art supplies and a painting on a sunlit desk",
   },
 ];
