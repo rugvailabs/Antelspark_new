@@ -63,8 +63,17 @@ export default function FreelancerContent() {
     ];
     const mailto = `mailto:hr@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
+    // Open in a background link rather than navigating this tab — on a
+    // machine with no mailto handler registered, setting location.href
+    // directly can make the browser navigate the whole page away instead
+    // of just launching the mail app, which skips the confirmation below.
+    const link = document.createElement("a");
+    link.href = mailto;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.click();
+
     setSent(true);
-    window.location.href = mailto;
   }
 
   function handleReset() {
@@ -246,7 +255,7 @@ export default function FreelancerContent() {
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-[3px] border bg-transparent px-4 py-3 font-wi-body text-[14.5px] text-wi-graphite placeholder:text-wi-graphite/40 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-wi-orange ${
+  return `w-full rounded-[3px] border bg-transparent px-4 py-3 font-wi-body text-[14.5px] text-wi-graphite placeholder:text-wi-graphite/40 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-wi-orange [color-scheme:light] ${
     hasError ? "border-wi-orange-deep" : "border-wi-steel-line"
   }`;
 }

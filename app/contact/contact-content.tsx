@@ -160,7 +160,7 @@ export default function ContactContent() {
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-[3px] border bg-transparent px-4 py-3 font-wi-body text-[14.5px] text-wi-graphite placeholder:text-wi-graphite/40 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-wi-orange ${
+  return `w-full rounded-[3px] border bg-transparent px-4 py-3 font-wi-body text-[14.5px] text-wi-graphite placeholder:text-wi-graphite/40 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-wi-orange [color-scheme:light] ${
     hasError ? "border-wi-orange-deep" : "border-wi-steel-line"
   }`;
 }
