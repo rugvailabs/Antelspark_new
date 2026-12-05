@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   }
 
   const transporter = nodemailer.createTransport({
-    host: "smtp.titan.email",
+    host: "smtpout.secureserver.net",
     port: 465,
     secure: true,
     auth: { user: TITAN_SMTP_USER, pass: TITAN_SMTP_PASS },
