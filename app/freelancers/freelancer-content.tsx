@@ -60,7 +60,7 @@ export default function FreelancerContent() {
       "",
       about.trim(),
     ];
-    const mailto = `mailto:hello@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    const mailto = `mailto:hr@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
     setSent(true);
     window.location.href = mailto;
@@ -76,11 +76,11 @@ export default function FreelancerContent() {
             Direct
           </p>
           <a
-            href="mailto:hello@antelspark.com"
+            href="mailto:hr@antelspark.com"
             className="group inline-flex items-center gap-2.5 font-wi-display text-2xl font-extrabold lowercase text-wi-graphite transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange sm:text-3xl"
           >
             <Mail size={22} strokeWidth={1.75} className="shrink-0 text-wi-orange" />
-            hello@antelspark.com
+            hr@antelspark.com
           </a>
           <p className="mt-6 max-w-[34ch] font-wi-body text-[14px] leading-relaxed text-wi-graphite/65">
             Prefer to send it directly? Fill in the form and we&rsquo;ll open a
