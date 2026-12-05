@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { motion } from "motion/react";
 import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
 
 const SKILL_AREAS = [
@@ -66,6 +67,19 @@ export default function FreelancerContent() {
     window.location.href = mailto;
   }
 
+  function handleReset() {
+    setName("");
+    setEmail("");
+    setPhone("");
+    setSkillArea(SKILL_AREAS[0]);
+    setExperience(EXPERIENCE_LEVELS[0]);
+    setAvailability(AVAILABILITY_OPTIONS[0]);
+    setPortfolio("");
+    setAbout("");
+    setErrors({});
+    setSent(false);
+  }
+
   return (
     <section className="wi-noise relative bg-wi-stone-paper px-6 py-24 text-wi-graphite sm:px-10 sm:py-32">
       <div className="relative mx-auto grid max-w-[1320px] grid-cols-1 gap-16 sm:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] sm:gap-10">
@@ -89,7 +103,34 @@ export default function FreelancerContent() {
           </p>
         </div>
 
-        {/* form */}
+        {/* form, or the thank-you panel once it's been submitted */}
+        {sent ? (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-start gap-5 border border-wi-graphite/20 bg-wi-stone px-8 py-10 sm:px-10"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-wi-orange/15 text-wi-orange">
+              <CheckCircle2 size={22} strokeWidth={2} />
+            </span>
+            <h3 className="font-wi-display text-2xl font-extrabold uppercase leading-tight text-wi-graphite sm:text-3xl">
+              Thanks for applying.
+            </h3>
+            <p className="max-w-[48ch] font-wi-body text-[14.5px] leading-relaxed text-wi-graphite/70">
+              We&rsquo;ve opened a message to our HR team with everything you
+              entered — send it from your email client and we&rsquo;ll reach
+              out soon if it&rsquo;s a fit.
+            </p>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="mt-2 inline-flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-graphite/60 transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
+            >
+              Submit another application
+            </button>
+          </motion.div>
+        ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <Field label="Name" error={errors.name}>
@@ -188,7 +229,7 @@ export default function FreelancerContent() {
             />
           </Field>
 
-          <div className="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="pt-2">
             <button
               type="submit"
               className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-8 py-4 font-wi-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone-paper"
@@ -196,15 +237,9 @@ export default function FreelancerContent() {
               Submit Application
               <ArrowRight size={15} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
             </button>
-
-            {sent ? (
-              <p className="flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-olive">
-                <CheckCircle2 size={15} strokeWidth={2} />
-                Opening your email client…
-              </p>
-            ) : null}
           </div>
         </form>
+        )}
       </div>
     </section>
   );
