@@ -80,5 +80,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Failed to send application." }, { status: 502 });
   }
 
+  // Best-effort confirmation to the applicant — the HR notification above
+  // is the part that must succeed, so a failure here doesn't fail the
+  // request, it's just logged.
+  const confirmationLines = [
+    `Hi ${name.trim()},`,
+    "",
+    "Thanks for applying to join the Antelspark freelancer network — your application has been received and is with our HR team.",
+    "",
+    "Here's a quick summary of what you submitted:",
+    `- Primary skill area: ${skillArea}`,
+    `- Experience: ${experience}`,
+    `- Availability: ${availability}`,
+    "",
+    "We review applications as they come in and will reach out directly if there's a project that's a genuine fit for what you do.",
+    "",
+    "If anything changes on your end — availability, skills, or contact details — just reply to this email.",
+    "",
+    "— The Antelspark Team",
+  ];
+
+  try {
+    await transporter.sendMail({
+      from: TITAN_SMTP_USER,
+      to: email.trim(),
+      subject: "We've received your application — Antelspark",
+      text: confirmationLines.join("\n"),
+    });
+  } catch (err) {
+    console.error("freelancer-apply: failed to send applicant confirmation", err);
+  }
+
   return NextResponse.json({ ok: true });
 }
