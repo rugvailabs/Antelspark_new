@@ -35,6 +35,7 @@ export default function FreelancerContent() {
   const [about, setAbout] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState("");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,16 +64,12 @@ export default function FreelancerContent() {
     ];
     const mailto = `mailto:hr@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
-    // Open in a background link rather than navigating this tab — on a
-    // machine with no mailto handler registered, setting location.href
-    // directly can make the browser navigate the whole page away instead
-    // of just launching the mail app, which skips the confirmation below.
-    const link = document.createElement("a");
-    link.href = mailto;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.click();
-
+    // Don't auto-trigger the mailto link — on a machine with no mail
+    // client registered, navigating to it automatically can redirect or
+    // open a blank tab instead of just launching the mail app. Show the
+    // confirmation immediately, and let the link below be a deliberate
+    // click if they want to actually send it.
+    setMailtoHref(mailto);
     setSent(true);
   }
 
@@ -86,6 +83,7 @@ export default function FreelancerContent() {
     setPortfolio("");
     setAbout("");
     setErrors({});
+    setMailtoHref("");
     setSent(false);
   }
 
@@ -106,9 +104,10 @@ export default function FreelancerContent() {
             hr@antelspark.com
           </a>
           <p className="mt-6 max-w-[34ch] font-wi-body text-[14px] leading-relaxed text-wi-graphite/65">
-            Prefer to send it directly? Fill in the form and we&rsquo;ll open a
-            message addressed to our team with everything attached — nothing
-            is sent without you reviewing it first in your own email client.
+            Prefer to send it directly? Fill in the form and we&rsquo;ll get a
+            message ready, addressed to our team with everything
+            attached — nothing is sent until you review and send it
+            yourself.
           </p>
         </div>
 
@@ -127,14 +126,24 @@ export default function FreelancerContent() {
               Thanks for applying.
             </h3>
             <p className="max-w-[48ch] font-wi-body text-[14.5px] leading-relaxed text-wi-graphite/70">
-              We&rsquo;ve opened a message to our HR team with everything you
-              entered — send it from your email client and we&rsquo;ll reach
-              out soon if it&rsquo;s a fit.
+              We&rsquo;ve got what you entered ready to send to our HR team —
+              we&rsquo;ll reach out soon if it&rsquo;s a fit.
+            </p>
+            <a
+              href={mailtoHref}
+              className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-6 py-3.5 font-wi-mono text-[12px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone"
+            >
+              Open Email Draft to Send
+              <ArrowRight size={14} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
+            </a>
+            <p className="max-w-[48ch] font-wi-body text-[13px] leading-relaxed text-wi-graphite/55">
+              This opens a pre-filled message in your own email client —
+              nothing is sent until you review and send it yourself.
             </p>
             <button
               type="button"
               onClick={handleReset}
-              className="mt-2 inline-flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-graphite/60 transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
+              className="mt-1 inline-flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-graphite/60 transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
             >
               Submit another application
             </button>
