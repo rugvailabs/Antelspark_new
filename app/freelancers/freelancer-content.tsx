@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Mail, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 
 const SKILL_AREAS = [
   "Software Development",
@@ -34,10 +34,10 @@ export default function FreelancerContent() {
   const [portfolio, setPortfolio] = useState("");
   const [about, setAbout] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "failed">("idle");
   const [mailtoHref, setMailtoHref] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const nextErrors: Errors = {};
@@ -50,27 +50,44 @@ export default function FreelancerContent() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const subject = `New freelancer application — ${name.trim()}`;
-    const bodyLines = [
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Phone: ${phone.trim() || "—"}`,
-      `Primary skill area: ${skillArea}`,
-      `Experience: ${experience}`,
-      `Availability: ${availability}`,
-      `Portfolio / LinkedIn / GitHub: ${portfolio.trim() || "—"}`,
-      "",
-      about.trim(),
-    ];
-    const mailto = `mailto:hr@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      skillArea,
+      experience,
+      availability,
+      portfolio: portfolio.trim(),
+      about: about.trim(),
+    };
 
-    // Don't auto-trigger the mailto link — on a machine with no mail
-    // client registered, navigating to it automatically can redirect or
-    // open a blank tab instead of just launching the mail app. Show the
-    // confirmation immediately, and let the link below be a deliberate
-    // click if they want to actually send it.
-    setMailtoHref(mailto);
-    setSent(true);
+    // Fallback in case the server-side send fails — a pre-filled mailto
+    // link the applicant can open themselves instead.
+    const subject = `New freelancer application — ${payload.name}`;
+    const bodyLines = [
+      `Name: ${payload.name}`,
+      `Email: ${payload.email}`,
+      `Phone: ${payload.phone || "—"}`,
+      `Primary skill area: ${payload.skillArea}`,
+      `Experience: ${payload.experience}`,
+      `Availability: ${payload.availability}`,
+      `Portfolio / LinkedIn / GitHub: ${payload.portfolio || "—"}`,
+      "",
+      payload.about,
+    ];
+    setMailtoHref(`mailto:hr@antelspark.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`);
+
+    setStatus("submitting");
+    try {
+      const res = await fetch("/api/freelancer-apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      setStatus(res.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    }
   }
 
   function handleReset() {
@@ -84,7 +101,7 @@ export default function FreelancerContent() {
     setAbout("");
     setErrors({});
     setMailtoHref("");
-    setSent(false);
+    setStatus("idle");
   }
 
   return (
@@ -104,15 +121,14 @@ export default function FreelancerContent() {
             hr@antelspark.com
           </a>
           <p className="mt-6 max-w-[34ch] font-wi-body text-[14px] leading-relaxed text-wi-graphite/65">
-            Prefer to send it directly? Fill in the form and we&rsquo;ll get a
-            message ready, addressed to our team with everything
-            attached — nothing is sent until you review and send it
-            yourself.
+            Prefer to email us directly? Reach out anytime at the address
+            above — or fill in the form and it goes straight to our HR
+            team.
           </p>
         </div>
 
-        {/* form, or the thank-you panel once it's been submitted */}
-        {sent ? (
+        {/* form, or the result panel once it's been submitted */}
+        {status === "sent" ? (
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -126,19 +142,8 @@ export default function FreelancerContent() {
               Thanks for applying.
             </h3>
             <p className="max-w-[48ch] font-wi-body text-[14.5px] leading-relaxed text-wi-graphite/70">
-              We&rsquo;ve got what you entered ready to send to our HR team —
-              we&rsquo;ll reach out soon if it&rsquo;s a fit.
-            </p>
-            <a
-              href={mailtoHref}
-              className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-6 py-3.5 font-wi-mono text-[12px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone"
-            >
-              Open Email Draft to Send
-              <ArrowRight size={14} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
-            </a>
-            <p className="max-w-[48ch] font-wi-body text-[13px] leading-relaxed text-wi-graphite/55">
-              This opens a pre-filled message in your own email client —
-              nothing is sent until you review and send it yourself.
+              Your application has been sent to our HR team — we&rsquo;ll
+              reach out soon if it&rsquo;s a fit.
             </p>
             <button
               type="button"
@@ -147,6 +152,41 @@ export default function FreelancerContent() {
             >
               Submit another application
             </button>
+          </motion.div>
+        ) : status === "failed" ? (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-start gap-5 border border-wi-orange-deep/40 bg-wi-stone px-8 py-10 sm:px-10"
+          >
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-wi-orange-deep/15 text-wi-orange-deep">
+              <AlertCircle size={22} strokeWidth={2} />
+            </span>
+            <h3 className="font-wi-display text-2xl font-extrabold uppercase leading-tight text-wi-graphite sm:text-3xl">
+              That didn&rsquo;t send.
+            </h3>
+            <p className="max-w-[48ch] font-wi-body text-[14.5px] leading-relaxed text-wi-graphite/70">
+              Something went wrong sending your application automatically.
+              Try again, or open an email draft with everything already
+              filled in.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setStatus("idle")}
+                className="inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-6 py-3.5 font-wi-mono text-[12px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone"
+              >
+                Try Again
+              </button>
+              <a
+                href={mailtoHref}
+                className="group inline-flex items-center gap-2 font-wi-mono text-[11px] uppercase tracking-[0.1em] text-wi-graphite/60 transition-colors hover:text-wi-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange"
+              >
+                Open Email Draft Instead
+                <ArrowRight size={13} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
+              </a>
+            </div>
           </motion.div>
         ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
@@ -250,9 +290,10 @@ export default function FreelancerContent() {
           <div className="pt-2">
             <button
               type="submit"
-              className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-8 py-4 font-wi-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone-paper"
+              disabled={status === "submitting"}
+              className="group inline-flex items-center gap-2.5 rounded-[3px] bg-wi-orange px-8 py-4 font-wi-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-wi-graphite transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wi-orange focus-visible:ring-offset-2 focus-visible:ring-offset-wi-stone-paper disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
-              Submit Application
+              {status === "submitting" ? "Sending…" : "Submit Application"}
               <ArrowRight size={15} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-1" />
             </button>
           </div>
